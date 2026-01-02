@@ -1,42 +1,41 @@
 'use client';
 
-import { useState, useEffect, useCallback, useSyncExternalStore, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { SixtySixState, getDefaultState } from '@/lib/types';
 import { loadState, saveState } from '@/lib/storage';
 import { getTodayISO, getDateForDay, getDayNumber, isComplete } from '@/lib/dates';
 
-// Use useSyncExternalStore to properly hydrate from localStorage
+// Hook to handle hydration from localStorage
 function useLocalStorage(): { state: SixtySixState; isLoaded: boolean } {
-  const state = useSyncExternalStore(
-    // Subscribe - no-op since we don't need to listen for changes
-    () => () => {},
-    // Get client snapshot
-    () => loadState(),
-    // Get server snapshot
-    () => getDefaultState()
-  );
+  const [state, setState] = useState<SixtySixState>(getDefaultState);
+  const [isLoaded, setIsLoaded] = useState(false);
 
-  const isLoaded = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
+  useEffect(() => {
+    setState(loadState());
+    setIsLoaded(true);
+  }, []);
 
   return { state, isLoaded };
 }
 
 export function useSixtySix() {
-  const { state: initialState, isLoaded } = useLocalStorage();
-  const [state, setState] = useState<SixtySixState>(initialState);
-  const isFirstRender = useRef(true);
+  const { state: hydratedState, isLoaded } = useLocalStorage();
+  const [state, setState] = useState<SixtySixState>(getDefaultState);
+  const hasHydrated = useRef(false);
 
-  // Sync state with localStorage on client (after first render to avoid loop)
+  // Sync state from localStorage after hydration
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
+    if (isLoaded && !hasHydrated.current) {
+      hasHydrated.current = true;
+      setState(hydratedState);
     }
-    saveState(state);
+  }, [isLoaded, hydratedState]);
+
+  // Persist state to localStorage after hydration
+  useEffect(() => {
+    if (hasHydrated.current) {
+      saveState(state);
+    }
   }, [state]);
 
   // Start the journey
