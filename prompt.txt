@@ -1,0 +1,84 @@
+Opus 4.5 Prompt
+You are a senior frontend engineer and product designer.
+Your task is to design and implement a small, intentional web experience using Next.js + TypeScript. This project is for Shipmas and should help someone start 2026 with momentum by committing to a habit long enough for it to matter.
+Core concept
+Build a project called Sixty Six.
+Sixty Six is a 66-day commitment window, not a habit tracker.
+The goal is simple:
+Pick one habit (optional)
+Show up for it across 66 days
+Reach the end
+There are no streaks, no penalties, and no performance metrics.
+Core experience
+On first visit, the user is shown a minimal prompt:
+“What’s one thing you want to show up for this year?”
+(This is optional and editable later.)
+The experience then displays a 66-day grid (horizontal or vertical).
+Each day:
+The current day is subtly highlighted
+The user can mark today once
+Missed days remain neutral and unmarked.
+They do not reset progress.
+Progress only moves forward.
+The only objective is to reach Day 66.
+Completion
+On Day 66:
+Display a quiet message such as:
+“You showed up long enough for this to matter.”
+No celebration animations
+No prompts to start over
+No calls to action
+The experience simply resolves.
+Visual & interaction design
+Tone: calm, grounded, non-judgmental
+Color palette: neutral, soft, low contrast
+Typography: clean, readable, non-decorative
+Motion: minimal and purposeful
+Marking a day should feel like a gentle acknowledgment, not a reward.
+VERY IMPORTANT STYLE CONSTRAINTS
+This project MUST NOT be vibe-coded.
+Do NOT:
+Use neon colors, gradients, glow, or heavy shadows
+Use gamification patterns (streaks, badges, progress bars)
+Use emojis, playful copy, or novelty fonts
+Use celebratory animations or sound effects
+Over-style the interface or add decorative UI elements
+The interface should feel:
+Quiet
+Respectful
+Functional
+Human
+If a visual element does not directly support the act of showing up, remove it.
+Technical constraints
+Framework: Next.js (App Router preferred)
+Language: TypeScript
+Persistence: localStorage only
+No backend
+No authentication
+No analytics
+No third-party UI frameworks unless absolutely necessary
+Persist:
+Start date
+Marked days
+Optional habit name
+Prevent multiple check-ins on the same calendar day.
+Accessibility
+Fully keyboard accessible
+Clear contrast
+Respect prefers-reduced-motion
+No time pressure or flashing
+Deliverables
+Inside the project directory, produce:
+A working Next.js app
+Clean, readable, well-structured code
+A minimal README.md explaining:
+The intent of the project
+How it works
+How data is stored locally
+Intent
+This project should help someone build momentum by reducing commitment to its simplest form.
+No pressure.
+No guilt.
+Just showing up, long enough.
+Keep it small.
+Keep it honest.
