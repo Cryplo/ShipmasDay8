@@ -37,13 +37,13 @@ export function Onboarding({ onStart }: OnboardingProps) {
             </div>
             <button
               onClick={() => setIsReady(true)}
-              className="text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 motion-safe:transition-colors"
+              className="text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 motion-safe:transition-colors cursor-pointer"
             >
               Begin
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-8 motion-safe:animate-fade-in">
+          <form onSubmit={handleSubmit} className="space-y-8 motion-safe:animate-fade-in border-0">
             <div className="space-y-4">
               <label
                 htmlFor="habit-name"
@@ -58,15 +58,15 @@ export function Onboarding({ onStart }: OnboardingProps) {
                 onChange={(e) => setHabitName(e.target.value)}
                 placeholder="Optional"
                 autoFocus
-                className="w-full px-0 py-2 bg-transparent border-0 border-b border-stone-200 dark:border-stone-700
+                className="w-full px-0 py-2 bg-transparent border-0
                   text-stone-800 dark:text-stone-200 placeholder:text-stone-300 dark:placeholder:text-stone-600
-                  focus:outline-none focus:border-stone-400 dark:focus:border-stone-500 motion-safe:transition-colors"
+                  focus:outline-none motion-safe:transition-colors"
               />
             </div>
             <div className="flex items-center gap-6">
               <button
                 type="submit"
-                className="text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 motion-safe:transition-colors"
+                className="text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 motion-safe:transition-colors cursor-pointer"
               >
                 Start
               </button>
@@ -74,7 +74,7 @@ export function Onboarding({ onStart }: OnboardingProps) {
                 <button
                   type="button"
                   onClick={handleSkip}
-                  className="text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-400 text-sm motion-safe:transition-colors"
+                  className="text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-400 text-sm motion-safe:transition-colors cursor-pointer"
                 >
                   Skip
                 </button>

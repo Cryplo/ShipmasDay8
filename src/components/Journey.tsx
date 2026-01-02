@@ -44,27 +44,27 @@ export function Journey({
         {/* Header */}
         <div className="space-y-2">
           {isEditing ? (
-            <form onSubmit={handleEditSubmit} className="flex items-center gap-2">
+            <form onSubmit={handleEditSubmit} className="flex items-center gap-2 border-0">
               <input
                 type="text"
                 value={editValue}
                 onChange={(e) => setEditValue(e.target.value)}
                 placeholder="Your commitment"
                 autoFocus
-                className="flex-1 px-0 py-1 bg-transparent border-0 border-b border-stone-200 dark:border-stone-700
+                className="flex-1 px-0 py-1 bg-transparent border-0
                   text-stone-800 dark:text-stone-200 placeholder:text-stone-300 dark:placeholder:text-stone-600
-                  focus:outline-none focus:border-stone-400 dark:focus:border-stone-500 motion-safe:transition-colors"
+                  focus:outline-none motion-safe:transition-colors"
               />
               <button
                 type="submit"
-                className="text-sm text-stone-500 hover:text-stone-700 dark:hover:text-stone-300 motion-safe:transition-colors"
+                className="text-sm text-stone-500 hover:text-stone-700 dark:hover:text-stone-300 motion-safe:transition-colors cursor-pointer"
               >
                 Save
               </button>
               <button
                 type="button"
                 onClick={handleEditCancel}
-                className="text-sm text-stone-400 hover:text-stone-600 dark:hover:text-stone-400 motion-safe:transition-colors"
+                className="text-sm text-stone-400 hover:text-stone-600 dark:hover:text-stone-400 motion-safe:transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -82,7 +82,7 @@ export function Journey({
               )}
               <button
                 onClick={() => setIsEditing(true)}
-                className="text-xs text-stone-400 hover:text-stone-600 dark:hover:text-stone-500 dark:hover:text-stone-400 motion-safe:transition-colors"
+                className="text-xs text-stone-400 hover:text-stone-600 dark:hover:text-stone-500 dark:hover:text-stone-400 motion-safe:transition-colors cursor-pointer"
                 aria-label="Edit commitment name"
               >
                 edit
